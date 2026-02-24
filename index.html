@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VALE · Propuesta Comercial — VintizAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─── */
+:root {
+  --ink:     #0f0720;
+  --ink-2:   #2d1f4a;
+  --ink-3:   #5a4878;
+  --ink-4:   #9585b4;
+  --ink-5:   #c9bfe0;
+  --ink-6:   #ede9f8;
+  --ink-7:   #f7f5fd;
+  --white:   #ffffff;
+
+  --accent:  #6d28d9;
+  --accent-l:#a78bfa;
+  --accent-d:#3b0f8f;
+  --gold:    #c9a84c;
+  --gold-l:  #f0d080;
+  --gold-bg: #fdfaef;
+  --green:   #0f6b50;
+  --green-l: #d1fae5;
+  --red:     #be1f1f;
+  --red-l:   #fee2e2;
+
+  --fd: 'Cormorant Garant', serif;
+  --fb: 'DM Sans', sans-serif;
+  --fm: 'IBM Plex Mono', monospace;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { font-size:16px; scroll-behavior:smooth; }
+
+body {
+  font-family: var(--fb);
+  background: var(--white);
+  color: var(--ink-2);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ─── LAYOUT ─── */
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 40px; }
+
+/* ─── HEADER / COVERPAGE ─── */
+.cover {
+  background: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle geometric grid background */
+.cover::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(109,40,217,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(109,40,217,0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 60% at 60% 40%, black 30%, transparent 80%);
+}
+
+/* Glow orb */
+.cover::after {
+  content: '';
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(109,40,217,0.22) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.cover-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 36px 56px;
+  position: relative; z-index: 10;
+}
+
+.logo-mark {
+  display: flex; align-items: center; gap: 14px;
+}
+.logo-badge {
+  background: linear-gradient(135deg, var(--accent-d), var(--accent));
+  color: white;
+  font-family: var(--fb); font-weight: 700;
+  font-size: 0.95rem; letter-spacing: 1px;
+  padding: 8px 16px; border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(109,40,217,0.35);
+}
+.logo-by {
+  font-family: var(--fm); font-size: 0.72rem;
+  color: var(--ink-4); letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.cover-doc-ref {
+  font-family: var(--fm); font-size: 0.72rem;
+  color: var(--ink-4); letter-spacing: 1px;
+  text-align: right; line-height: 1.6;
+}
+
+.cover-body {
+  flex: 1; display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 60px 56px 80px;
+  position: relative; z-index: 10;
+}
+
+.cover-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--fm); font-size: 0.72rem;
+  color: var(--accent-l); letter-spacing: 3px;
+  text-transform: uppercase; margin-bottom: 28px;
+}
+.cover-eyebrow::before {
+  content: ''; display: inline-block;
+  width: 32px; height: 1px; background: var(--accent-l);
+}
+
+.cover-title {
+  font-family: var(--fd);
+  font-size: clamp(3.5rem, 7vw, 5.5rem);
+  font-weight: 300; line-height: 1.05;
+  color: var(--white);
+  letter-spacing: -1px;
+  margin-bottom: 12px;
+}
+.cover-title em {
+  font-style: italic; color: var(--accent-l);
+}
+.cover-title strong {
+  font-weight: 600;
+}
+
+.cover-subtitle {
+  font-size: 1.1rem; color: var(--ink-4);
+  line-height: 1.7; max-width: 520px;
+  margin-bottom: 52px;
+}
+
+.cover-pillars {
+  display: flex; gap: 0;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px; overflow: hidden;
+  max-width: 680px;
+}
+.cp-item {
+  flex: 1; padding: 20px 24px;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+.cp-item:last-child { border-right: none; }
+.cp-num {
+  font-family: var(--fm); font-size: 1.8rem; font-weight: 300;
+  color: var(--accent-l); line-height: 1;
+  margin-bottom: 6px;
+}
+.cp-label { font-size: 0.8rem; color: var(--ink-4); line-height: 1.4; }
+
+.cover-footer {
+  padding: 28px 56px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex; align-items: center; justify-content: space-between;
+  position: relative; z-index: 10;
+}
+.cf-prepared { font-size: 0.8rem; color: var(--ink-4); line-height: 1.6; }
+.cf-confidential {
+  font-family: var(--fm); font-size: 0.65rem;
+  color: var(--ink-5); letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+}
+
+/* ─── SECTION WRAPPER ─── */
+section {
+  padding: 96px 0;
+  border-bottom: 1px solid var(--ink-6);
+}
+section:last-of-type { border-bottom: none; }
+
+.section-eyebrow {
+  font-family: var(--fm); font-size: 0.68rem;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-eyebrow::before {
+  content: ''; display: inline-block;
+  width: 24px; height: 1px; background: var(--accent);
+}
+
+.section-title {
+  font-family: var(--fd);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400; line-height: 1.15;
+  color: var(--ink); letter-spacing: -0.5px;
+  margin-bottom: 20px;
+}
+.section-title em { font-style: italic; color: var(--accent); }
+
+.section-body {
+  font-size: 1.05rem; color: var(--ink-3);
+  line-height: 1.8; max-width: 640px;
+}
+
+/* ─── ABOUT SECTION ─── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-top: 52px;
+  align-items: start;
+}
+
+.about-statement {
+  font-family: var(--fd); font-size: 1.7rem; font-weight: 400;
+  line-height: 1.5; color: var(--ink);
+  letter-spacing: -0.3px;
+}
+.about-statement em { color: var(--accent); font-style: italic; }
+
+.about-values { display: flex; flex-direction: column; gap: 24px; }
+.av-item { display: flex; gap: 20px; }
+.av-num {
+  font-family: var(--fm); font-size: 0.7rem;
+  color: var(--accent); margin-top: 4px;
+  flex-shrink: 0; letter-spacing: 1px;
+}
+.av-title {
+  font-family: var(--fb); font-size: 0.95rem;
+  font-weight: 700; color: var(--ink); margin-bottom: 5px;
+}
+.av-body { font-size: 0.88rem; color: var(--ink-3); line-height: 1.65; }
+
+/* SLAI */
+.slai-band {
+  background: linear-gradient(135deg, var(--ink), var(--ink-2));
+  border-radius: 20px;
+  padding: 40px 48px;
+  margin-top: 52px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.slai-band::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--accent-d), var(--accent-l), var(--gold));
+}
+.slai-left h3 {
+  font-family: var(--fd); font-size: 1.8rem; font-weight: 400;
+  color: white; margin-bottom: 10px;
+}
+.slai-left h3 em { font-style: italic; color: var(--accent-l); }
+.slai-left p { font-size: 0.9rem; color: var(--ink-4); line-height: 1.65; max-width: 440px; }
+.slai-right {
+  text-align: center; flex-shrink: 0;
+}
+.slai-pct {
+  font-family: var(--fd); font-size: 5rem; font-weight: 300;
+  color: white; line-height: 1; letter-spacing: -2px;
+}
+.slai-pct span { font-size: 2.5rem; color: var(--accent-l); }
+.slai-sub {
+  font-family: var(--fm); font-size: 0.68rem;
+  color: var(--ink-4); letter-spacing: 2px;
+  text-transform: uppercase; margin-top: 4px;
+}
+
+/* ─── 3 FRONTS ─── */
+.fronts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 52px;
+}
+
+.front-card {
+  border: 1px solid var(--ink-6);
+  border-radius: 20px;
+  padding: 32px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s;
+}
+.front-card:hover {
+  border-color: var(--ink-5);
+  box-shadow: 0 16px 48px rgba(15,7,32,0.08);
+  transform: translateY(-4px);
+}
+.front-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+}
+.front-card.f1::before { background: linear-gradient(90deg,#1d4ed8,#60a5fa); }
+.front-card.f2::before { background: linear-gradient(90deg,var(--accent-d),var(--accent)); }
+.front-card.f3::before { background: linear-gradient(90deg,#b45309,#f59e0b); }
+
+.front-num {
+  font-family: var(--fm); font-size: 0.65rem;
+  color: var(--ink-4); letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+.front-icon {
+  width: 44px; height: 44px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; margin-bottom: 18px;
+}
+.f1 .front-icon { background: #dbeafe; }
+.f2 .front-icon { background: var(--ink-6); }
+.f3 .front-icon { background: #fef3c7; }
+
+.front-title {
+  font-family: var(--fd); font-size: 1.4rem; font-weight: 600;
+  color: var(--ink); margin-bottom: 10px; letter-spacing: -0.2px;
+}
+.front-body {
+  font-size: 0.85rem; color: var(--ink-3);
+  line-height: 1.7; margin-bottom: 22px;
+}
+.front-includes {
+  display: flex; flex-direction: column; gap: 7px;
+}
+.fi-row {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 0.82rem; color: var(--ink-3); line-height: 1.4;
+}
+.fi-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--accent); flex-shrink: 0; margin-top: 6px;
+}
+.f1 .fi-dot { background: #3b82f6; }
+.f3 .fi-dot { background: var(--gold); }
+
+/* ─── WHAT'S INCLUDED ─── */
+.included-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 48px;
+}
+.inc-item {
+  display: flex; gap: 16px;
+  padding: 22px 24px;
+  border: 1px solid var(--ink-6);
+  border-radius: 14px;
+  transition: all 0.25s;
+}
+.inc-item:hover { background: var(--ink-7); }
+.inc-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--ink-6);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+}
+.inc-title { font-size: 0.92rem; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.inc-body { font-size: 0.8rem; color: var(--ink-3); line-height: 1.5; }
+
+/* ─── SETUP ─── */
+.setup-block {
+  background: var(--ink-7);
+  border: 1px solid var(--ink-6);
+  border-radius: 24px;
+  padding: 48px 52px;
+  margin-top: 52px;
+  position: relative;
+  overflow: hidden;
+}
+.setup-block::after {
+  content: 'PUESTA EN MARCHA';
+  position: absolute; right: -30px; top: 32px;
+  font-family: var(--fm); font-size: 0.65rem;
+  color: var(--ink-6); letter-spacing: 4px;
+  transform: rotate(90deg) translateX(50%);
+  transform-origin: right center;
+  white-space: nowrap;
+}
+
+.setup-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 36px;
+}
+.setup-price-block { text-align: right; }
+.setup-from {
+  font-family: var(--fm); font-size: 0.68rem;
+  color: var(--ink-4); letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.setup-price {
+  font-family: var(--fd); font-size: 3.2rem;
+  font-weight: 300; color: var(--ink); line-height: 1; letter-spacing: -1px;
+}
+.setup-price sup { font-size: 1.4rem; color: var(--ink-3); vertical-align: super; }
+.setup-price-note {
+  font-size: 0.78rem; color: var(--ink-4); margin-top: 4px;
+}
+
+.setup-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--ink-5);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.ss-step {
+  padding: 22px 20px;
+  border-right: 1px solid var(--ink-5);
+  position: relative;
+}
+.ss-step:last-child { border-right: none; }
+.ss-num {
+  font-family: var(--fm); font-size: 0.65rem;
+  color: var(--accent); letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+.ss-title { font-size: 0.88rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.ss-body { font-size: 0.78rem; color: var(--ink-3); line-height: 1.5; }
+
+.setup-includes {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-top: 28px;
+}
+.si-tag {
+  padding: 6px 14px; border-radius: 8px;
+  background: var(--white); border: 1px solid var(--ink-5);
+  font-size: 0.78rem; color: var(--ink-2); font-weight: 500;
+  display: flex; align-items: center; gap: 6px;
+}
+.si-tag::before { content: '✓'; color: var(--green); font-weight: 700; }
+
+/* ─── PRICING ─── */
+.pricing-table {
+  margin-top: 56px;
+}
+
+.pricing-disclaimer {
+  background: var(--ink-7);
+  border: 1px solid var(--ink-6);
+  border-radius: 14px;
+  padding: 18px 24px;
+  margin-bottom: 32px;
+  font-size: 0.85rem; color: var(--ink-3); line-height: 1.6;
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.pd-icon { font-size: 1.1rem; flex-shrink: 0; }
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.plan-card {
+  border: 1.5px solid var(--ink-6);
+  border-radius: 24px;
+  overflow: hidden;
+  transition: all 0.35s;
+  position: relative;
+}
+.plan-card:hover {
+  box-shadow: 0 20px 60px rgba(15,7,32,0.1);
+  transform: translateY(-4px);
+}
+.plan-card.featured {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.plan-badge {
+  position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+  background: var(--accent); color: white;
+  font-family: var(--fm); font-size: 0.62rem;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 5px 18px; border-radius: 0 0 10px 10px;
+}
+
+.plan-header {
+  padding: 36px 28px 24px;
+  border-bottom: 1px solid var(--ink-6);
+}
+.plan-name {
+  font-family: var(--fm); font-size: 0.68rem;
+  color: var(--ink-4); letter-spacing: 3px;
+  text-transform: uppercase; margin-bottom: 20px;
+}
+.plan-price {
+  font-family: var(--fd); font-size: 3.6rem;
+  font-weight: 300; color: var(--ink);
+  line-height: 1; letter-spacing: -1.5px;
+  margin-bottom: 4px;
+}
+.plan-price sup {
+  font-size: 1.5rem; color: var(--ink-3);
+  vertical-align: super; font-weight: 400;
+}
+.plan-price sub {
+  font-size: 1rem; color: var(--ink-4);
+  vertical-align: baseline; font-weight: 400;
+}
+.plan-freq {
+  font-size: 0.8rem; color: var(--ink-4);
+  margin-bottom: 20px;
+}
+.plan-volume {
+  display: flex; flex-direction: column; gap: 7px;
+  padding: 14px 16px;
+  background: var(--ink-7);
+  border-radius: 12px;
+}
+.pv-row {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 0.82rem;
+}
+.pv-label { color: var(--ink-3); }
+.pv-val {
+  font-family: var(--fm); font-weight: 500; color: var(--ink);
+}
+.pv-val.highlight { color: var(--accent); }
+
+.plan-features { padding: 24px 28px; }
+.pf-title {
+  font-family: var(--fm); font-size: 0.65rem;
+  color: var(--ink-4); letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 16px;
+}
+.pf-list { display: flex; flex-direction: column; gap: 10px; }
+.pf-item {
+  display: flex; gap: 10px;
+  font-size: 0.83rem; color: var(--ink-2); line-height: 1.4;
+  align-items: flex-start;
+}
+.pf-check {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--green-l); color: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.6rem; flex-shrink: 0; font-weight: 800;
+  margin-top: 1px;
+}
+.plan-card.featured .pf-check { background: var(--ink-6); color: var(--accent); }
+
+.plan-cta {
+  margin: 0 28px 28px;
+  padding: 14px;
+  border-radius: 14px;
+  text-align: center;
+  font-family: var(--fb); font-size: 0.9rem; font-weight: 700;
+  cursor: pointer; border: none; transition: all 0.25s;
+  display: block; text-decoration: none;
+}
+.plan-cta.primary {
+  background: linear-gradient(135deg, var(--accent-d), var(--accent));
+  color: white;
+  box-shadow: 0 6px 20px rgba(109,40,217,0.3);
+}
+.plan-cta.primary:hover { box-shadow: 0 10px 28px rgba(109,40,217,0.4); transform: translateY(-1px); }
+.plan-cta.secondary {
+  background: var(--ink-7);
+  color: var(--ink-2);
+  border: 1.5px solid var(--ink-5);
+}
+.plan-cta.secondary:hover { background: var(--ink-6); }
+
+/* Add-on volumes */
+.addon-block {
+  margin-top: 28px;
+  padding: 28px 32px;
+  background: var(--ink-7);
+  border: 1px solid var(--ink-6);
+  border-radius: 16px;
+}
+.addon-title {
+  font-family: var(--fm); font-size: 0.68rem;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--ink-3); margin-bottom: 16px;
+}
+.addon-grid {
+  display: flex; gap: 12px; flex-wrap: wrap;
+}
+.addon-item {
+  flex: 1; min-width: 180px;
+  background: white; border: 1px solid var(--ink-5);
+  border-radius: 12px; padding: 16px 18px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.addon-label { font-size: 0.82rem; color: var(--ink-3); }
+.addon-price {
+  font-family: var(--fm); font-size: 0.85rem; font-weight: 500; color: var(--ink);
+}
+
+/* ─── PROCESS ─── */
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  margin-top: 52px;
+  position: relative;
+}
+.process-steps::before {
+  content: '';
+  position: absolute;
+  top: 28px; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--ink-5) 20%, var(--ink-5) 80%, transparent);
+}
+.ps-step {
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center; padding: 0 12px;
+  position: relative; z-index: 1;
+}
+.ps-num {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: white; border: 1.5px solid var(--ink-5);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--fm); font-size: 0.75rem; font-weight: 500;
+  color: var(--accent); margin-bottom: 16px;
+}
+.ps-step.done .ps-num {
+  background: var(--ink-6); border-color: var(--accent);
+}
+.ps-label {
+  font-size: 0.85rem; font-weight: 700; color: var(--ink); margin-bottom: 6px;
+}
+.ps-body { font-size: 0.75rem; color: var(--ink-3); line-height: 1.5; }
+.ps-days {
+  margin-top: 8px;
+  font-family: var(--fm); font-size: 0.65rem;
+  color: var(--accent); letter-spacing: 1px;
+}
+
+/* ─── SUMMARY / CLOSE ─── */
+.summary-section {
+  background: var(--ink);
+  color: white;
+  padding: 96px 0;
+  position: relative;
+  overflow: hidden;
+}
+.summary-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(109,40,217,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(109,40,217,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.summary-inner { max-width: 960px; margin: 0 auto; padding: 0 40px; position: relative; z-index: 1; }
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.summary-left {}
+.sum-title {
+  font-family: var(--fd); font-size: 3rem; font-weight: 300;
+  color: white; line-height: 1.15; letter-spacing: -0.5px;
+  margin-bottom: 20px;
+}
+.sum-title em { font-style: italic; color: var(--accent-l); }
+.sum-body {
+  font-size: 0.95rem; color: var(--ink-4); line-height: 1.8;
+  margin-bottom: 36px;
+}
+.sum-contact {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.sc-item {
+  display: flex; gap: 12px; align-items: center;
+  font-size: 0.85rem; color: var(--ink-5);
+}
+.sc-label { font-family: var(--fm); font-size: 0.68rem; color: var(--ink-4); letter-spacing: 1px; width: 70px; }
+.sc-val { color: var(--accent-l); font-weight: 500; }
+
+.summary-right {
+  padding-top: 8px;
+}
+.roi-card {
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 32px 36px;
+  margin-bottom: 16px;
+  background: rgba(255,255,255,0.03);
+}
+.roi-label {
+  font-family: var(--fm); font-size: 0.65rem;
+  color: var(--ink-4); letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.roi-items { display: flex; flex-direction: column; gap: 12px; }
+.ri-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 0.85rem;
+}
+.ri-row:last-child { border-bottom: none; padding-bottom: 0; }
+.ri-label { color: var(--ink-4); }
+.ri-val { font-family: var(--fm); color: var(--accent-l); font-weight: 500; }
+.ri-val.big {
+  font-family: var(--fd); font-size: 1.6rem; font-weight: 300;
+  color: var(--white); letter-spacing: -0.5px;
+}
+
+.guarantee-card {
+  background: linear-gradient(135deg, rgba(109,40,217,0.12), rgba(109,40,217,0.04));
+  border: 1px solid rgba(109,40,217,0.3);
+  border-radius: 16px; padding: 24px 28px;
+}
+.gc-title {
+  font-family: var(--fd); font-size: 1.2rem; font-weight: 500;
+  color: white; margin-bottom: 8px;
+}
+.gc-body { font-size: 0.82rem; color: var(--ink-4); line-height: 1.6; }
+
+/* ─── FOOTER LEGAL ─── */
+.footer {
+  padding: 32px 0;
+  background: var(--ink);
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+.footer-inner {
+  max-width: 960px; margin: 0 auto; padding: 0 40px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-left {
+  font-family: var(--fm); font-size: 0.68rem;
+  color: var(--ink-4); line-height: 1.7;
+}
+.footer-right {
+  display: flex; align-items: center; gap: 10px;
+}
+.f-badge {
+  background: linear-gradient(135deg, var(--accent-d), var(--accent));
+  color: white; font-family: var(--fb); font-weight: 700;
+  font-size: 0.85rem; padding: 7px 14px; border-radius: 8px;
+}
+.f-brand {
+  font-family: var(--fm); font-size: 0.72rem;
+  color: var(--ink-4); letter-spacing: 1px;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .cover-body { padding: 40px 32px 60px; }
+  .cover-nav { padding: 28px 32px; }
+  .cover-footer { padding: 24px 32px; flex-direction: column; gap: 12px; }
+  .wrap { padding: 0 24px; }
+  .about-grid { grid-template-columns: 1fr; gap: 36px; }
+  .fronts-grid { grid-template-columns: 1fr; }
+  .plans-grid { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .process-steps::before { display: none; }
+  .setup-steps { grid-template-columns: 1fr 1fr; }
+  .summary-grid { grid-template-columns: 1fr; gap: 40px; }
+  .slai-band { grid-template-columns: 1fr; }
+  .cover-pillars { flex-direction: column; }
+  .cp-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .included-grid { grid-template-columns: 1fr; }
+}
+
+/* ─── ANIMATION ─── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate { opacity: 0; }
+.animate.visible { animation: fade-up 0.7s cubic-bezier(0.16,1,0.3,1) forwards; }
+.animate:nth-child(2).visible { animation-delay: 0.08s; }
+.animate:nth-child(3).visible { animation-delay: 0.16s; }
+.animate:nth-child(4).visible { animation-delay: 0.24s; }
+
+</style>
+</head>
+<body>
+
+<!-- ═══════ PORTADA ═══════ -->
+<div class="cover">
+  <div class="cover-nav">
+    <div class="logo-mark">
+      <div class="logo-badge">VALE</div>
+      <div class="logo-by">by VintizAI</div>
+    </div>
+    <div class="cover-doc-ref">
+      Propuesta Comercial Confidencial<br>
+      <span id="doc-date">—</span> · Ref. VALE-2025
+    </div>
+  </div>
+
+  <div class="cover-body">
+    <div class="cover-eyebrow">Cartera Inteligente · Propuesta Comercial</div>
+    <h1 class="cover-title">
+      Su cartera<br>
+      trabajando <em>sola.</em><br>
+      <strong>Todo el tiempo.</strong>
+    </h1>
+    <p class="cover-subtitle">
+      VALE es el primer ecosistema de inteligencia artificial diseñado específicamente para la gestión de cartera en Latinoamérica. Ejecución, auditoría e inteligencia predictiva — en una sola plataforma.
+    </p>
+
+    <div class="cover-pillars">
+      <div class="cp-item">
+        <div class="cp-num">24/7</div>
+        <div class="cp-label">Agentes operando sin parar</div>
+      </div>
+      <div class="cp-item">
+        <div class="cp-num">0</div>
+        <div class="cp-label">Conversaciones sin auditar</div>
+      </div>
+      <div class="cp-item">
+        <div class="cp-num">91%</div>
+        <div class="cp-label">Confianza en predicciones de mora</div>
+      </div>
+      <div class="cp-item">
+        <div class="cp-num">≥5×</div>
+        <div class="cp-label">ROI documentado mes a mes</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div class="cf-prepared">
+      Preparado por VintizAI · Equipo Comercial<br>
+      info@vintizai.com · www.vintizai.com
+    </div>
+    <div class="cf-confidential">Documento Confidencial</div>
+  </div>
+</div>
+
+<!-- ═══════ SOBRE NOSOTROS ═══════ -->
+<section>
+  <div class="wrap">
+    <div class="section-eyebrow">01 · Quiénes somos</div>
+    <h2 class="section-title">Construimos IA que<br><em>habla con su cartera.</em></h2>
+    <p class="section-body">
+      VintizAI es una empresa especializada en agentes de inteligencia artificial para procesos de alto valor en empresas de la región. Nacimos con un propósito claro: eliminar la brecha entre lo que la tecnología puede hacer y lo que las áreas de cartera realmente necesitan.
+    </p>
+
+    <div class="about-grid">
+      <div class="about-statement">
+        No vendemos software.<br>
+        Entregamos <em>resultados</em> medibles desde la primera semana de operación.
+      </div>
+      <div class="about-values">
+        <div class="av-item">
+          <div class="av-num">01</div>
+          <div>
+            <div class="av-title">Especialización vertical</div>
+            <div class="av-body">Cada agente está entrenado específicamente para cobranza, servicio al cliente y análisis financiero — no es un chatbot genérico adaptado. Es tecnología diseñada de raíz para cartera.</div>
+          </div>
+        </div>
+        <div class="av-item">
+          <div class="av-num">02</div>
+          <div>
+            <div class="av-title">Enfoque en ROI, no en demos</div>
+            <div class="av-body">Cada implementación tiene un cuadro de mando de impacto económico. Sabemos exactamente cuánto adicional recupera el cliente mes a mes gracias a VALE.</div>
+          </div>
+        </div>
+        <div class="av-item">
+          <div class="av-num">03</div>
+          <div>
+            <div class="av-title">Equipo humano de respaldo</div>
+            <div class="av-body">Detrás de cada agente hay un equipo de operaciones que monitorea la calidad, ajusta los modelos y garantiza que los resultados mejoren con el tiempo — no se estanquen.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLAI -->
+    <div class="slai-band">
+      <div class="slai-left">
+        <h3>Máximo SLAI — <em>Service Level AI</em></h3>
+        <p>VALE opera bajo el compromiso de disponibilidad más alto del sector. Nuestro SLAI garantiza que los agentes respondan en menos de 3 segundos, que ninguna conversación quede sin atender y que la plataforma esté disponible cuando su cartera la necesita — incluyendo fines de semana, festivos y fuera de horario bancario.</p>
+      </div>
+      <div class="slai-right">
+        <div class="slai-pct">99<span>.97%</span></div>
+        <div class="slai-sub">UPTIME GARANTIZADO · SLA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ LOS 3 FRENTES ═══════ -->
+<section style="background:var(--ink-7)">
+  <div class="wrap">
+    <div class="section-eyebrow">02 · La plataforma</div>
+    <h2 class="section-title">Tres frentes.<br><em>Un solo ecosistema.</em></h2>
+    <p class="section-body">
+      VALE opera en tres dimensiones simultáneas. No son módulos separados — son capas que se potencian entre sí para entregar una visión completa e inteligente de su cartera.
+    </p>
+
+    <div class="fronts-grid">
+      <div class="front-card f1 animate">
+        <div class="front-num">FRENTE 01</div>
+        <div class="front-icon">💰</div>
+        <div class="front-title">Ejecución</div>
+        <div class="front-body">
+          Esperanza y Juan operan 24/7 gestionando cobros, acuerdos de pago y atención al cliente. Contactan, negocian y cierran — sin parar.
+        </div>
+        <div class="front-includes">
+          <div class="fi-row"><div class="fi-dot"></div>Agente de voz outbound e inbound</div>
+          <div class="fi-row"><div class="fi-dot"></div>WhatsApp + SMS automatizado</div>
+          <div class="fi-row"><div class="fi-dot"></div>Negociación de planes de pago</div>
+          <div class="fi-row"><div class="fi-dot"></div>Escalamiento inteligente a humano</div>
+          <div class="fi-row"><div class="fi-dot"></div>Actualización automática en CRM</div>
+          <div class="fi-row"><div class="fi-dot"></div>Dashboard de operación en vivo</div>
+        </div>
+      </div>
+
+      <div class="front-card f2 animate">
+        <div class="front-num">FRENTE 02</div>
+        <div class="front-icon">🔍</div>
+        <div class="front-title">Auditoría</div>
+        <div class="front-body">
+          Vera transcribe y evalúa el 100% de las conversaciones en tiempo real. Cero llamadas sin supervisar. Cumplimiento legal garantizado.
+        </div>
+        <div class="front-includes">
+          <div class="fi-row"><div class="fi-dot"></div>Transcripción automática al 99.1%</div>
+          <div class="fi-row"><div class="fi-dot"></div>Análisis de sentimiento por llamada</div>
+          <div class="fi-row"><div class="fi-dot"></div>Score de calidad por conversación</div>
+          <div class="fi-row"><div class="fi-dot"></div>Alertas de incumplimiento normativo</div>
+          <div class="fi-row"><div class="fi-dot"></div>Validación automática de soportes</div>
+          <div class="fi-row"><div class="fi-dot"></div>Reportes semanales de cumplimiento</div>
+        </div>
+      </div>
+
+      <div class="front-card f3 animate">
+        <div class="front-num">FRENTE 03</div>
+        <div class="front-icon">🧠</div>
+        <div class="front-title">Inteligencia</div>
+        <div class="front-body">
+          Atlas analiza el comportamiento de pago de cada cliente y predice qué va a pasar — antes de que pase. Anticipación real, no reportes históricos.
+        </div>
+        <div class="front-includes">
+          <div class="fi-row"><div class="fi-dot"></div>Scoring de riesgo por cliente</div>
+          <div class="fi-row"><div class="fi-dot"></div>Predicción de mora a 30/60/90 días</div>
+          <div class="fi-row"><div class="fi-dot"></div>Proyección de flujo de caja</div>
+          <div class="fi-row"><div class="fi-dot"></div>Segmentación por comportamiento</div>
+          <div class="fi-row"><div class="fi-dot"></div>Minería de causas de mora</div>
+          <div class="fi-row"><div class="fi-dot"></div>Alertas predictivas automatizadas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ QUÉ INCLUYE TODO ═══════ -->
+<section>
+  <div class="wrap">
+    <div class="section-eyebrow">03 · Todo incluido en su plan</div>
+    <h2 class="section-title">Sin costos ocultos.<br><em>Sin sorpresas.</em></h2>
+    <p class="section-body">
+      Todos los planes de VALE incluyen las mismas capacidades de plataforma. Lo que varía es el volumen de uso — no el acceso a la tecnología.
+    </p>
+
+    <div class="included-grid">
+      <div class="inc-item animate">
+        <div class="inc-icon">🤖</div>
+        <div>
+          <div class="inc-title">Agentes con memoria de conversación</div>
+          <div class="inc-body">Esperanza y Juan recuerdan el historial completo de cada cliente — sin importar cuándo fue el último contacto. El contexto nunca se pierde.</div>
+        </div>
+      </div>
+      <div class="inc-item animate">
+        <div class="inc-icon">🔗</div>
+        <div>
+          <div class="inc-title">Integración con su CRM actual</div>
+          <div class="inc-body">Conexión bidireccional con Salesforce, HubSpot, Siigo, SAP, sistemas propietarios o cualquier CRM vía API. Los datos fluyen en tiempo real.</div>
+        </div>
+      </div>
+      <div class="inc-item animate">
+        <div class="inc-icon">📊</div>
+        <div>
+          <div class="inc-title">Dashboard VALE completo</div>
+          <div class="inc-body">Los 3 frentes visibles en un solo panel. Indicadores en vivo, transcripciones, proyecciones y cola de gestión accesibles desde cualquier dispositivo.</div>
+        </div>
+      </div>
+      <div class="inc-item animate">
+        <div class="inc-icon">🔒</div>
+        <div>
+          <div class="inc-title">Seguridad y cumplimiento</div>
+          <div class="inc-body">Datos cifrados en tránsito y en reposo. Cumplimiento con normativa de protección de datos vigente en Colombia, Ecuador y LATAM.</div>
+        </div>
+      </div>
+      <div class="inc-item animate">
+        <div class="inc-icon">📱</div>
+        <div>
+          <div class="inc-title">Canales omnicanal activos</div>
+          <div class="inc-body">Voz, WhatsApp Business API oficial, SMS y chat — coordinados por los agentes de forma inteligente según el canal de preferencia de cada cliente.</div>
+        </div>
+      </div>
+      <div class="inc-item animate">
+        <div class="inc-icon">🛠️</div>
+        <div>
+          <div class="inc-title">Soporte y optimización continua</div>
+          <div class="inc-body">Un Customer Success Manager dedicado revisa el rendimiento mensualmente y ajusta los agentes para mejorar los resultados de forma continua.</div>
+        </div>
+      </div>
+      <div class="inc-item animate">
+        <div class="inc-icon">📈</div>
+        <div>
+          <div class="inc-title">Reportes ejecutivos mensuales</div>
+          <div class="inc-body">Informe de impacto económico mensual listo para presentar a Junta. Recaudo adicional, tasa de contacto, cumplimiento y proyecciones documentados.</div>
+        </div>
+      </div>
+      <div class="inc-item animate">
+        <div class="inc-icon">⚡</div>
+        <div>
+          <div class="inc-title">Actualizaciones automáticas de modelo</div>
+          <div class="inc-body">Los agentes se ajustan con cada nuevo ciclo de datos de su cartera. Con el tiempo, el modelo aprende los patrones específicos de sus clientes y mejora sus predicciones.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PUESTA EN MARCHA ═══════ -->
+<section style="background:var(--ink-7)">
+  <div class="wrap">
+    <div class="section-eyebrow">04 · Configuración e implementación</div>
+    <h2 class="section-title">Operativo en<br><em>15 días hábiles.</em></h2>
+    <p class="section-body">
+      La puesta en marcha incluye todo lo necesario para que los agentes estén conectados a su entorno, su CRM y su equipo — sin requerir recursos internos de tecnología.
+    </p>
+
+    <div class="setup-block">
+      <div class="setup-header">
+        <div>
+          <div style="font-family:var(--fd);font-size:1.6rem;font-weight:400;color:var(--ink);margin-bottom:8px">
+            Cargo único de configuración<br>y puesta en marcha
+          </div>
+          <p style="font-size:0.88rem;color:var(--ink-3);max-width:480px;line-height:1.7">
+            Se cobra una sola vez al inicio del proyecto. Incluye la integración técnica completa, la configuración de los agentes para su operación específica y el acompañamiento hasta el primer cierre exitoso de los agentes en producción.
+          </p>
+        </div>
+        <div class="setup-price-block">
+          <div class="setup-from">Desde</div>
+          <div class="setup-price"><sup>USD</sup> 950</div>
+          <div class="setup-price-note">Pago único · No recurrente</div>
+        </div>
+      </div>
+
+      <div class="setup-steps">
+        <div class="ss-step">
+          <div class="ss-num">SEMANA 01</div>
+          <div class="ss-title">Diagnóstico & Mapeo</div>
+          <div class="ss-body">Análisis de su cartera, flujos de cobro actuales, CRM y canales activos. Definición del playbook de los agentes.</div>
+        </div>
+        <div class="ss-step">
+          <div class="ss-num">SEMANA 02</div>
+          <div class="ss-title">Integración Técnica</div>
+          <div class="ss-body">Conexión API con CRM, configuración de WhatsApp Business API, activación de canales de voz y SMS.</div>
+        </div>
+        <div class="ss-step">
+          <div class="ss-num">SEMANA 02–03</div>
+          <div class="ss-title">Entrenamiento de Agentes</div>
+          <div class="ss-body">Personalización de Esperanza y Juan con el tono, guiones y protocolos específicos de su empresa.</div>
+        </div>
+        <div class="ss-step">
+          <div class="ss-num">SEMANA 03</div>
+          <div class="ss-title">Go-Live Supervisado</div>
+          <div class="ss-body">Primeras 72 horas de operación con acompañamiento en tiempo real del equipo VintizAI. Ajustes finos incluidos.</div>
+        </div>
+      </div>
+
+      <div class="setup-includes">
+        <div class="si-tag">Integración CRM (cualquier plataforma)</div>
+        <div class="si-tag">WhatsApp Business API oficial</div>
+        <div class="si-tag">Configuración de voz IA</div>
+        <div class="si-tag">Dashboard VALE personalizado</div>
+        <div class="si-tag">Capacitación al equipo</div>
+        <div class="si-tag">Documentación técnica completa</div>
+        <div class="si-tag">Soporte go-live 72h</div>
+        <div class="si-tag">Primer reporte de impacto incluido</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PLANES DE SUSCRIPCIÓN ═══════ -->
+<section>
+  <div class="wrap">
+    <div class="section-eyebrow">05 · Planes de suscripción mensual</div>
+    <h2 class="section-title">Pague por lo que<br><em>realmente usa.</em></h2>
+    <p class="section-body">
+      La mensualidad se estructura por volumen de conversaciones activas y minutos de WhatsApp consumidos. Todos los planes incluyen los 3 frentes completos y acceso total a la plataforma.
+    </p>
+
+    <div class="pricing-disclaimer">
+      <div class="pd-icon">ℹ️</div>
+      <div>
+        <strong style="color:var(--ink)">¿Qué es una conversación?</strong> Cada interacción completa de un agente con un cliente — ya sea una llamada de cobranza, un chat de negociación o un flujo de WhatsApp — cuenta como una conversación. Los minutos de WhatsApp corresponden al tiempo activo de mensajería bidireccional gestionada por los agentes.
+      </div>
+    </div>
+
+    <div class="plans-grid">
+
+      <!-- PLAN ESENCIAL -->
+      <div class="plan-card animate">
+        <div class="plan-header">
+          <div class="plan-name">Plan Esencial</div>
+          <div class="plan-price"><sup>USD</sup> 850<sub>/mes</sub></div>
+          <div class="plan-freq">Facturación mensual</div>
+          <div class="plan-volume">
+            <div class="pv-row">
+              <span class="pv-label">Conversaciones</span>
+              <span class="pv-val highlight">3,000 / mes</span>
+            </div>
+            <div class="pv-row">
+              <span class="pv-label">Minutos WhatsApp</span>
+              <span class="pv-val highlight">1,000 min / mes</span>
+            </div>
+            <div class="pv-row">
+              <span class="pv-label">Agentes activos</span>
+              <span class="pv-val">Esperanza + Juan</span>
+            </div>
+            <div class="pv-row">
+              <span class="pv-label">Frentes incluidos</span>
+              <span class="pv-val">Ejecución + Auditoría + Intel.</span>
+            </div>
+          </div>
+        </div>
+        <div class="plan-features">
+          <div class="pf-title">Todo incluido</div>
+          <div class="pf-list">
+            <div class="pf-item"><div class="pf-check">✓</div>Agentes con memoria de conversación</div>
+            <div class="pf-item"><div class="pf-check">✓</div>Dashboard VALE completo (3 frentes)</div>
+            <div class="pf-item"><div class="pf-check">✓</div>Integración CRM activa</div>
+            <div class="pf-item"><div class="pf-check">✓</div>Voz + WhatsApp + SMS operativos</div>
+            <div class="pf-item"><div class="pf-check">✓</div>Auditoría 100% automática</div>
+            <div class="pf-item"><div class="pf-check">✓</div>Predicción de mora incluida</div>
+            <div class="pf-item"><div class="pf-check">✓</div>Soporte y CSM asignado</div>
+            <div class="pf-item"><div class="pf-check">✓</div>Actualizaciones de modelo</div>
+          </div>
+        </div>
+        <a href="#contacto" class="plan-cta secondary">Comenzar con Esencial</a>
+      </div>
+
+      <!-- PLAN PROFESIONAL (FEATURED) -->
+      <div class="plan-card featured animate">
+        <div class="plan-badge">Más popular</div>
+        <div class="plan-header">
+          <div class="plan-name">Plan Profesional</div>
+          <div class="plan-price"><sup>USD</sup> 980<sub>/mes</sub></div>
+          <div class="plan-freq">Facturación mensual</div>
+          <div class="plan-volume">
+            <div class="pv-row">
+              <span class="pv-label">Conversaciones</span>
+              <span class="pv-val highlight">4,000 / mes</span>
+            </div>
+            <div class="pv-row">
+              <span class="pv-label">Minutos WhatsApp</span>
+              <span class="pv-val highlight">1,500 min / mes</span>
+            </div>
+            <div class="pv-row">
+              <span class="pv-label">Agentes activos</span>
+              <span class="pv-val">Esperanza + Juan</span>
+            </div>
+            <div class="pv-row">
+              <span class="pv-label">Frentes incluidos</span>
+              <span class="pv-val">Ejecución + Auditoría + Intel.</span>
+            </div>
+          </div>
+        </div>
+        <div class="plan-features">
+          <div class="pf-title">Todo de Esencial, más</div>
+          <div class="pf-list">
+            <div class="pf-item"><div class="pf-check">✓</div>33% más conversaciones que Esencial</div>
+            <div class="pf-item"><div class="pf-check">✓</div>50% más minutos WhatsApp</div>
+            <div class="pf-item"><div class="pf-check">✓</div>Reportes ejecutivos mensuales</div>
+            <div class="pf-item"><div class="pf-check">✓</div>Revisión de scripts cada 30 días</div>
+            <div class="pf-item"><div class="pf-check">✓</div>Alertas predictivas premium</div>
+            <div class="pf-item"><div class="pf-check">✓</div>Segmentación avanzada de cartera</div>
+            <div class="pf-item"><div class="pf-check">✓</div>Acceso multi-usuario al dashboard</div>
+            <div class="pf-item"><div class="pf-check">✓</div>Soporte prioritario (respuesta &lt;4h)</div>
+          </div>
+        </div>
+        <a href="#contacto" class="plan-cta primary">Este es el plan</a>
+      </div>
+
+      <!-- PLAN ENTERPRISE -->
+      <div class="plan-card animate">
+        <div class="plan-header">
+          <div class="plan-name">Plan Enterprise</div>
+          <div class="plan-price"><sup>USD</sup> 1,650<sub>/mes</sub></div>
+          <div class="plan-freq">Facturación mensual</div>
+          <div class="plan-volume">
+            <div class="pv-row">
+              <span class="pv-label">Conversaciones</span>
+              <span class="pv-val highlight">8,000 / mes</span>
+            </div>
+            <div class="pv-row">
+              <span class="pv-label">Minutos WhatsApp</span>
+              <span class="pv-val highlight">1,500 min / mes</span>
+            </div>
+            <div class="pv-row">
+              <span class="pv-label">Agentes activos</span>
+              <span class="pv-val">Esperanza + Juan + Config. especial</span>
+            </div>
+            <div class="pv-row">
+              <span class="pv-label">Frentes incluidos</span>
+              <span class="pv-val">Ejecución + Auditoría + Intel.</span>
+            </div>
+          </div>
+        </div>
+        <div class="plan-features">
+          <div class="pf-title">Todo de Profesional, más</div>
+          <div class="pf-list">
+            <div class="pf-item"><div class="pf-check">✓</div>2× volumen de conversaciones</div>
+            <div class="pf-item"><div class="pf-check">✓</div>Configuración de agentes personalizada</div>
+            <div class="pf-item"><div class="pf-check">✓</div>SLA enterprise (uptime 99.97%)</div>
+            <div class="pf-item"><div class="pf-check">✓</div>Reunión estratégica mensual</div>
+            <div class="pf-item"><div class="pf-check">✓</div>Modelos de riesgo exclusivos</div>
+            <div class="pf-item"><div class="pf-check">✓</div>Integración con sistemas ERP</div>
+            <div class="pf-item"><div class="pf-check">✓</div>Usuarios ilimitados en dashboard</div>
+            <div class="pf-item"><div class="pf-check">✓</div>Soporte 24/7 canal directo</div>
+          </div>
+        </div>
+        <a href="#contacto" class="plan-cta secondary">Comenzar con Enterprise</a>
+      </div>
+    </div>
+
+    <!-- ADD-ONS -->
+    <div class="addon-block">
+      <div class="addon-title">Consumo adicional (sobre el plan contratado)</div>
+      <div class="addon-grid">
+        <div class="addon-item">
+          <div class="addon-label">Conversaciones extra</div>
+          <div class="addon-price">USD 0.24 / conv.</div>
+        </div>
+        <div class="addon-item">
+          <div class="addon-label">Minutos WhatsApp extra</div>
+          <div class="addon-price">USD 0.09 / min</div>
+        </div>
+        <div class="addon-item">
+          <div class="addon-label">Minutos de voz extra</div>
+          <div class="addon-price">USD 0.12 / min</div>
+        </div>
+        <div class="addon-item">
+          <div class="addon-label">Agente personalizado adicional</div>
+          <div class="addon-price">Cotización a medida</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PROCESO DE INICIO ═══════ -->
+<section style="background:var(--ink-7)">
+  <div class="wrap">
+    <div class="section-eyebrow">06 · Proceso de inicio</div>
+    <h2 class="section-title">Del contrato a la primera<br><em>llamada en 15 días.</em></h2>
+    <p class="section-body">
+      Un proceso de onboarding estructurado, sin fricciones y con acompañamiento completo para que su equipo empiece a ver resultados desde la primera semana de operación real.
+    </p>
+
+    <div class="process-steps">
+      <div class="ps-step">
+        <div class="ps-num">01</div>
+        <div class="ps-label">Firma & Pago</div>
+        <div class="ps-body">Contrato digital, cargo de configuración y activación de la cuenta.</div>
+        <div class="ps-days">Día 1</div>
+      </div>
+      <div class="ps-step">
+        <div class="ps-num">02</div>
+        <div class="ps-label">Kickoff Técnico</div>
+        <div class="ps-body">Sesión con su equipo de sistemas para mapear la integración CRM.</div>
+        <div class="ps-days">Días 2–3</div>
+      </div>
+      <div class="ps-step">
+        <div class="ps-num">03</div>
+        <div class="ps-label">Configuración de Agentes</div>
+        <div class="ps-body">Personalización de guiones, tonos y protocolos de su operación.</div>
+        <div class="ps-days">Días 4–10</div>
+      </div>
+      <div class="ps-step">
+        <div class="ps-num">04</div>
+        <div class="ps-label">Pruebas & Validación</div>
+        <div class="ps-body">Ciclo de prueba con cartera real, supervisado por VintizAI.</div>
+        <div class="ps-days">Días 11–14</div>
+      </div>
+      <div class="ps-step">
+        <div class="ps-num">05</div>
+        <div class="ps-label">Go-Live</div>
+        <div class="ps-body">Operación completa activa. Primera semana con soporte en tiempo real.</div>
+        <div class="ps-days">Día 15</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CIERRE ═══════ -->
+<div class="summary-section" id="contacto">
+  <div class="summary-inner">
+    <div class="summary-grid">
+      <div class="summary-left">
+        <h2 class="sum-title">El costo de <em>no</em><br>actuar también<br>es un número.</h2>
+        <p class="sum-body">
+          Cada mes sin VALE tiene un costo real: conversaciones que no se hicieron, clientes que no se contactaron a tiempo, cartera que entró en mora evitable. El análisis de impacto es gratuito — y toma 30 minutos.
+        </p>
+        <div class="sum-contact">
+          <div class="sc-item">
+            <div class="sc-label">Email</div>
+            <div class="sc-val">info@vintizai.com</div>
+          </div>
+          <div class="sc-item">
+            <div class="sc-label">Web</div>
+            <div class="sc-val">www.vintizai.com</div>
+          </div>
+          <div class="sc-item">
+            <div class="sc-label">WhatsApp</div>
+            <div class="sc-val">Disponible en la propuesta</div>
+          </div>
+          <div class="sc-item">
+            <div class="sc-label">Demo</div>
+            <div class="sc-val">Con datos reales de su cartera</div>
+          </div>
+        </div>
+      </div>
+      <div class="summary-right">
+        <div class="roi-card">
+          <div class="roi-label">Escenario de referencia — Plan Profesional</div>
+          <div class="roi-items">
+            <div class="ri-row">
+              <span class="ri-label">Inversión mensual total</span>
+              <span class="ri-val">USD 980 / mes</span>
+            </div>
+            <div class="ri-row">
+              <span class="ri-label">Configuración inicial (único)</span>
+              <span class="ri-val">USD 950</span>
+            </div>
+            <div class="ri-row">
+              <span class="ri-label">Recaudo adicional estimado</span>
+              <span class="ri-val">≈ +USD 3,400 / mes*</span>
+            </div>
+            <div class="ri-row">
+              <span class="ri-label">ROI estimado mes 1</span>
+              <span class="ri-val big">≥ 3.5×</span>
+            </div>
+          </div>
+        </div>
+        <div class="guarantee-card">
+          <div class="gc-title">Garantía de Resultados — 60 Días</div>
+          <div class="gc-body">
+            Si al cabo de 60 días de operación real no documentamos un recaudo adicional que supere la mensualidad del plan contratado, devolvemos el cobro del segundo mes íntegro. Sin condiciones. Sin letra pequeña.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ FOOTER ═══════ -->
+<div class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      © 2025 VintizAI SAS · Todos los derechos reservados<br>
+      Esta propuesta es confidencial y está destinada exclusivamente al destinatario designado.<br>
+      *Cifras de referencia basadas en operaciones documentadas. Los resultados varían según el tamaño y composición de la cartera.
+    </div>
+    <div class="footer-right">
+      <div class="f-badge">VALE</div>
+      <div class="f-brand">by VintizAI</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ─── Fecha de documento ─── */
+const months = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const now = new Date();
+document.getElementById('doc-date').textContent =
+  now.getDate() + ' de ' + months[now.getMonth()] + ' de ' + now.getFullYear();
+
+/* ─── Animate on scroll ─── */
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.animate').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
